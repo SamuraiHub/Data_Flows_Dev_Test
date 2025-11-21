@@ -1,0 +1,55 @@
+class HomeJsonData {
+
+// sample data for home screen in json format
+
+  static const String userData = '{'
+  '"nextAppointment": {'
+      '"date": "14 Oct 2020",'
+      '"time": "12:30 PM",'
+      '"location": "123 Plant Street, 1/1 ..."},'
+  '"credit": 100.00,'
+  '"points": 10,'
+  '"package_count": 1}';
+
+  static const String newServices = '['
+      '{"imageUrl":"assets/images/image.jpg",'
+       '"title": "lorem ipsum",'
+       '"description": "Lorem ipsum dolor sit amet consectetur",'
+      '"price": 10.00},'
+      '{"imageUrl":"assets/images/image.jpg",'
+      '"title": "lorem ipsum",'
+      '"description": "Lorem ipsum dolor sit amet consectetur",'
+      '"price": 10.00},'
+      '{"imageUrl":"assets/images/image.jpg",'
+      '"title": "lorem ipsum",'
+      '"description": "Lorem ipsum dolor sit amet consectetur",'
+      '"price": 10.00}'
+      ']';
+
+  static const String TrendingServices = '['
+      '{"imageUrl":"assets/images/image.jpg",'
+      '"title": "lorem ipsum",'
+      '"description": "Lorem ipsum dolor sit amet consectetur adipiscing elit"},'
+      '{"imageUrl":"assets/images/image.jpg",'
+      '"title": "lorem ipsum",'
+      '"description": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Lorem ipsum dolor sit amet"},'
+      '{"imageUrl":"assets/images/image.jpg",'
+      '"title": "lorem ipsum",'
+      '"description": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Lorem ipsum dolor sit amet"},'
+      '{"imageUrl":"assets/images/image.jpg",'
+      '"title": "lorem ipsum",'
+      '"description": "Lorem ipsum dolor sit amet consectetur adipiscing elit"},'
+      '{"imageUrl":"assets/images/image.jpg",'
+      '"title": "lorem ipsum",'
+      '"description": "Lorem ipsum dolor sit amet consectetur adipiscing elit"},'
+      '{"imageUrl":"assets/images/image.jpg",'
+      '"title": "lorem ipsum",'
+      '"description": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Lorem ipsum dolor sit amet"},'
+      '{"imageUrl":"assets/images/image.jpg",'
+      '"title": "lorem ipsum",'
+      '"description": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Lorem ipsum dolor sit amet"},'
+      '{"imageUrl":"assets/images/image.jpg",'
+      '"title": "lorem ipsum",'
+      '"description": "Lorem ipsum dolor sit amet consectetur adipiscing elit"}'
+      ']';
+}
