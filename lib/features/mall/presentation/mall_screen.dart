@@ -32,249 +32,278 @@ class _MallScreenState extends ConsumerState<MallScreen> {
           : productsState.statusState == ApiState.error
           ? Center(child: Text('Error: ${productsState.error}'))
           : SingleChildScrollView(
-              child: Column(
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              height: 50,
+              color: Color(0xfffefefe),
+              padding: EdgeInsets.symmetric(vertical: 10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Container(
-                    width: double.infinity,
+                  Image.asset(
+                    'assets/images/Icon - Arrow.png',
+                    width: 15,
+                    height: 15,
+                    fit: BoxFit.cover,
+                  ),
+                  SizedBox(width: 10),
+                  SizedBox(
+                    width: 300.0,
                     height: 50,
-                    color:Color(0xfffefefe),
-                    padding: EdgeInsets.symmetric(vertical: 10),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Image.asset(
-                          'assets/images/Icon - Arrow.png',
-                          width: 15,
-                          height: 15,
-                          fit: BoxFit.cover,
-                        ),
-                        SizedBox(width: 10),
-                        SizedBox(
-                          width: 300.0,
-                          height: 50,
-                          child: TextField(
-                            textAlignVertical: TextAlignVertical.center,
-                            decoration: InputDecoration(
-                              hintText: 'Search Salon',
-                              border: OutlineInputBorder(
-                                borderSide: BorderSide(
-                                  width: 0,
-                                  style: BorderStyle.none,
-                                ),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              filled: true,
-                              fillColor: Colors.white,
-                              prefixIcon: Padding(
-                                padding: const EdgeInsets.only(right: 10.0),child: Image.asset(
-                                'assets/images/Icon - Search.png',
-                                width: 20,
-                                height: 20,
-                              ),),
-                              suffixIcon: Image.asset(
-                                'assets/images/Icon - Filter.png',
-                                width: 20,
-                                height: 20,
-                              ),
-                              suffixIconConstraints: BoxConstraints(maxWidth: 20, maxHeight: 20),
-                              prefixIconConstraints: BoxConstraints(maxWidth: 30, maxHeight: 30),
-                              contentPadding: EdgeInsets.symmetric(
-                                vertical: 0,
-                                horizontal: 15,
-                              ),
-                            ),
+                    child: TextField(
+                      textAlignVertical: TextAlignVertical.center,
+                      decoration: InputDecoration(
+                        hintText: 'Search Salon',
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(
+                            width: 0,
+                            style: BorderStyle.none,
                           ),
+                          borderRadius: BorderRadius.circular(20),
                         ),
-                      ],
+                        filled: true,
+                        fillColor: Colors.white,
+                        prefixIcon: Padding(
+                          padding: const EdgeInsets.only(right: 10.0),
+                          child: Image.asset(
+                            'assets/images/Icon - Search.png',
+                            width: 20,
+                            height: 20,
+                          ),),
+                        suffixIcon: Image.asset(
+                          'assets/images/Icon - Filter.png',
+                          width: 20,
+                          height: 20,
+                        ),
+                        suffixIconConstraints: BoxConstraints(
+                            maxWidth: 20, maxHeight: 20),
+                        prefixIconConstraints: BoxConstraints(
+                            maxWidth: 30, maxHeight: 30),
+                        contentPadding: EdgeInsets.symmetric(
+                          vertical: 0,
+                          horizontal: 15,
+                        ),
+                      ),
                     ),
                   ),
-                  SizedBox(height: 10),
-                  if (productsState.data != null &&
-                      productsState.data!.isNotEmpty)
-                    ListView.builder(
-                      shrinkWrap: true, // Add this
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: ((productsState.data?.length ?? 0) / 2).ceil(),
-                      itemBuilder: (context, index) {
-                        //final product = productsState.data![index];
+                ],
+              ),
+            ),
+            SizedBox(height: 10),
+            if (productsState.data != null &&
+                productsState.data!.isNotEmpty)
+              ListView.builder(
+                shrinkWrap: true, // Add this
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: ((productsState.data?.length ?? 0) / 2).ceil(),
+                itemBuilder: (context, index) {
+                  //final product = productsState.data![index];
 
-                        return Padding(
-                          padding: EdgeInsetsGeometry.only(bottom: 10),
-                          child: Row(
-                            mainAxisAlignment: .center,
+                  return Padding(
+                    padding: EdgeInsetsGeometry.only(bottom: 10),
+                    child: Row(
+                      mainAxisAlignment: .center,
+                      children: [
+                        Container(
+                          width: MediaQuery
+                              .of(context)
+                              .size
+                              .width * 0.45,
+                          height: 340,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: Colors.white,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: .start,
                             children: [
-                              Container(
-                                width: MediaQuery.of(context).size.width * 0.45,
-                                height: 340,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(10),
-                                  color: Colors.white,
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: .start,
-                                  children: [
-                                    Image.asset(
-                                      productsState.data![index * 2].imageUrl,
-                                      fit: BoxFit.cover,
-                                    ),
-                                    SizedBox(height: 5),
-                                    Padding(
-                                      padding: EdgeInsetsGeometry.symmetric(
-                                        horizontal: 10,
-                                        vertical: 5,
-                                      ),
-                                      child: Text(
-                                        productsState.data![index * 2].title,
-                                        style: appTextStyles.prodTitle,
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: EdgeInsetsGeometry.symmetric(
-                                        horizontal: 10,
-                                        vertical: 5,
-                                      ),
-                                      child: Text(
-                                        productsState
-                                            .data![index * 2]
-                                            .description,
-                                        style: appTextStyles.prodDesc,
-                                      ),
-                                    ),
-                                    if (productsState.data![index * 2].discount)
-                                      Padding(
-                                        padding: EdgeInsetsGeometry.symmetric(
-                                          horizontal: 10,
-                                          vertical: 5,
-                                        ),
-                                        child: Column(
-                                          children: [
-                                            Text(
-                                              'RM ${(productsState.data![index * 2].price).toStringAsFixed(2)}',
-                                              style: appTextStyles
-                                                  .prodPriceDiscount
-                                                  .copyWith(
-                                                    decoration: TextDecoration
-                                                        .lineThrough,
-                                                  ),
-                                            ),
-                                            SizedBox(height: 10),
-                                            Text(
-                                              'RM ${(productsState.data![index * 2].price * productsState.data![index * 2].discount_percent / 100).toStringAsFixed(2)}',
-                                              style: appTextStyles.prodPrice,
-                                            ),
-                                          ],
-                                        ),
-                                      )
-                                    else
-                                      Padding(
-                                        padding: EdgeInsetsGeometry.symmetric(
-                                          horizontal: 10,
-                                          vertical: 5,
-                                        ),
-                                        child: Text(
-                                          'RM ${productsState.data![index * 2].price.toStringAsFixed(2)}',
-                                          style: appTextStyles.prodPrice,
-                                        ),
-                                      ),
-                                  ],
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(10.0),
+                                // Adjust the radius as needed
+                                child: Image.asset(
+                                  productsState.data![index * 2].imageUrl,
+                                  fit: BoxFit.cover,
                                 ),
                               ),
-                              SizedBox(width: 5),
-                              if (index * 2 + 1 < productsState.data!.length)
-                                Container(
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.45,
-                                  height: 340,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                    color: Colors.white,
+                              SizedBox(height: 5),
+                              Padding(
+                                padding: EdgeInsetsGeometry.symmetric(
+                                  horizontal: 10,
+                                  vertical: 5,
+                                ),
+                                child: Text(
+                                  productsState.data![index * 2].title,
+                                  style: appTextStyles.prodTitle,
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsetsGeometry.symmetric(
+                                  horizontal: 10,
+                                  vertical: 5,
+                                ),
+                                child: Text(
+                                  productsState
+                                      .data![index * 2]
+                                      .description,
+                                  style: appTextStyles.prodDesc,
+                                ),
+                              ),
+                              if (productsState.data![index * 2].discount)
+                                Padding(
+                                  padding: EdgeInsetsGeometry.symmetric(
+                                    horizontal: 10,
+                                    vertical: 5,
                                   ),
                                   child: Column(
-                                    crossAxisAlignment: .start,
                                     children: [
-                                      Image.asset(
-                                        productsState
-                                            .data![index * 2 + 1]
-                                            .imageUrl,
-                                        fit: BoxFit.cover,
-                                      ),
-                                      SizedBox(height: 5),
-                                      Padding(
-                                        padding: EdgeInsetsGeometry.symmetric(
-                                          horizontal: 10,
-                                          vertical: 5,
-                                        ),
-                                        child: Text(
-                                          productsState
-                                              .data![index * 2 + 1]
-                                              .title,
-                                          style: appTextStyles.prodTitle,
+                                      Text(
+                                        'RM ${(productsState.data![index * 2]
+                                            .price).toStringAsFixed(2)}',
+                                        style: appTextStyles
+                                            .prodPriceDiscount
+                                            .copyWith(
+                                          decoration: TextDecoration
+                                              .lineThrough,
                                         ),
                                       ),
-                                      Padding(
-                                        padding: EdgeInsetsGeometry.symmetric(
-                                          horizontal: 10,
-                                          vertical: 5,
-                                        ),
-                                        child: Text(
-                                          productsState
-                                              .data![index * 2 + 1]
-                                              .description,
-                                          style: appTextStyles.prodDesc,
-                                        ),
+                                      SizedBox(height: 10),
+                                      Text(
+                                        'RM ${(productsState.data![index * 2]
+                                            .price *
+                                            productsState.data![index * 2]
+                                                .discount_percent / 100)
+                                            .toStringAsFixed(2)}',
+                                        style: appTextStyles.prodPrice,
                                       ),
-                                      if (productsState
-                                          .data![index * 2 + 1]
-                                          .discount)
-                                        Padding(
-                                          padding: EdgeInsetsGeometry.symmetric(
-                                            horizontal: 10,
-                                            vertical: 5,
-                                          ),
-                                          child: Column(
-                                            children: [
-                                              Text(
-                                                'RM ${(productsState.data![index * 2 + 1].price).toStringAsFixed(2)}',
-                                                style: appTextStyles
-                                                    .prodPriceDiscount
-                                                    .copyWith(
-                                                      decoration: TextDecoration
-                                                          .lineThrough,
-                                                    ),
-                                              ),
-                                              SizedBox(height: 10),
-                                              Text(
-                                                'RM ${(productsState.data![index * 2 + 1].price * productsState.data![index * 2 + 1].discount_percent / 100).toStringAsFixed(2)}',
-                                                style: appTextStyles.prodPrice,
-                                              ),
-                                            ],
-                                          ),
-                                        )
-                                      else
-                                        Padding(
-                                          padding: EdgeInsetsGeometry.symmetric(
-                                            horizontal: 10,
-                                            vertical: 5,
-                                          ),
-                                          child: Text(
-                                            'RM ${productsState.data![index * 2 + 1].price.toStringAsFixed(2)}',
-                                            style: appTextStyles.prodPrice,
-                                          ),
-                                        ),
                                     ],
+                                  ),
+                                )
+                              else
+                                Padding(
+                                  padding: EdgeInsetsGeometry.symmetric(
+                                    horizontal: 10,
+                                    vertical: 5,
+                                  ),
+                                  child: Text(
+                                    'RM ${productsState.data![index * 2].price
+                                        .toStringAsFixed(2)}',
+                                    style: appTextStyles.prodPrice,
                                   ),
                                 ),
                             ],
                           ),
-                        );
-                      },
-                    )
-                  else
-                    const Center(child: Text('No products available')),
-                  const SizedBox(height: 20),
-                ],
-              ),
-            ),
+                        ),
+                        SizedBox(width: 5),
+                        if (index * 2 + 1 < productsState.data!.length)
+                          Container(
+                            width:
+                            MediaQuery
+                                .of(context)
+                                .size
+                                .width * 0.45,
+                            height: 340,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: Colors.white,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: .start,
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(10.0),
+                                  // Adjust the radius as needed
+                                  child:
+                                Image.asset(
+                                  productsState
+                                      .data![index * 2 + 1]
+                                      .imageUrl,
+                                  fit: BoxFit.cover,
+                                ), ),
+                                SizedBox(height: 5),
+                                Padding(
+                                  padding: EdgeInsetsGeometry.symmetric(
+                                    horizontal: 10,
+                                    vertical: 5,
+                                  ),
+                                  child: Text(
+                                    productsState
+                                        .data![index * 2 + 1]
+                                        .title,
+                                    style: appTextStyles.prodTitle,
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsetsGeometry.symmetric(
+                                    horizontal: 10,
+                                    vertical: 5,
+                                  ),
+                                  child: Text(
+                                    productsState
+                                        .data![index * 2 + 1]
+                                        .description,
+                                    style: appTextStyles.prodDesc,
+                                  ),
+                                ),
+                                if (productsState
+                                    .data![index * 2 + 1]
+                                    .discount)
+                                  Padding(
+                                    padding: EdgeInsetsGeometry.symmetric(
+                                      horizontal: 10,
+                                      vertical: 5,
+                                    ),
+                                    child: Column(
+                                      children: [
+                                        Text(
+                                          'RM ${(productsState.data![index * 2 +
+                                              1].price).toStringAsFixed(2)}',
+                                          style: appTextStyles
+                                              .prodPriceDiscount
+                                              .copyWith(
+                                            decoration: TextDecoration
+                                                .lineThrough,
+                                          ),
+                                        ),
+                                        SizedBox(height: 10),
+                                        Text(
+                                          'RM ${(productsState.data![index * 2 +
+                                              1].price *
+                                              productsState.data![index * 2 + 1]
+                                                  .discount_percent / 100)
+                                              .toStringAsFixed(2)}',
+                                          style: appTextStyles.prodPrice,
+                                        ),
+                                      ],
+                                    ),
+                                  )
+                                else
+                                  Padding(
+                                    padding: EdgeInsetsGeometry.symmetric(
+                                      horizontal: 10,
+                                      vertical: 5,
+                                    ),
+                                    child: Text(
+                                      'RM ${productsState.data![index * 2 + 1]
+                                          .price.toStringAsFixed(2)}',
+                                      style: appTextStyles.prodPrice,
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  );
+                },
+              )
+            else
+              const Center(child: Text('No products available')),
+            const SizedBox(height: 20),
+          ],
+        ),
+      ),
     ));
   }
 }
